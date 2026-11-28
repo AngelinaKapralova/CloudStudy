@@ -1,0 +1,58 @@
+version: "3.8"
+services:
+  web:
+    image: YOUR_DOCKERHUB_USERNAME/cloudstudy-web:1.0
+    ports: ["8080:80"]
+    networks: [lms-overlay]
+    deploy:
+      replicas: 2
+      restart_policy: {condition: on-failure}
+  api:
+    image: YOUR_DOCKERHUB_USERNAME/cloudstudy-api:1.0
+    environment:
+      DATABASE_URL: postgresql+psycopg://lms:${DB_PASSWORD:-lms_password}@db:5432/lms
+      REDIS_URL: redis://redis:6379/0
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@lms.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe123!}
+    networks: [lms-overlay]
+    deploy:
+      replicas: 2
+      restart_policy: {condition: on-failure}
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lms_password}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [lms-overlay]
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis_data:/data]
+    networks: [lms-overlay]
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+  worker:
+    image: YOUR_DOCKERHUB_USERNAME/cloudstudy-api:1.0
+    command: ["celery", "-A", "worker.celery", "worker", "--loglevel=INFO"]
+    environment:
+      REDIS_URL: redis://redis:6379/0
+    networks: [lms-overlay]
+    deploy:
+      replicas: 1
+  adminer:
+    image: adminer:4
+    ports: ["8081:8080"]
+    networks: [lms-overlay]
+networks:
+  lms-overlay:
+    driver: overlay
+    attachable: true
+volumes:
+  postgres_data:
+  redis_data:

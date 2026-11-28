@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+:root {
+  --ink: #17211f;
+  --muted: #6b7772;
+  --green: #b9f36b;
+  --dark: #193b31;
+  --paper: #f6f7f1;
+  --line: #e3e8df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  height: 76px;
+  padding: 0 max(6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.brand {
+  font: 800 22px Manrope;
+  color: var(--dark);
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  color: var(--muted);
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 36px 24px 80px;
+}
+
+.hero {
+  background: var(--dark);
+  color: white;
+  border-radius: 26px;
+  padding: 54px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #789b82;
+}
+
+.hero .eyebrow {
+  color: var(--green);
+}
+
+h1,
+h2 {
+  font-family: Manrope, sans-serif;
+  margin: 8px 0 14px;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.08;
+}
+
+h1 em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.sub {
+  color: #c5d4cc;
+  max-width: 420px;
+  line-height: 1.7;
+}
+
+.hero-art {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+  font-weight: 800;
+  transform: rotate(9deg);
+}
+
+.hero-art span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin: 26px 0;
+}
+
+.panel,
+.course {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.panel h2 {
+  font-size: 22px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 14px 0;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcf9;
+  font: inherit;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 80px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: var(--dark);
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.88;
+}
+
+.secondary {
+  background: var(--green);
+  color: var(--dark);
+}
+
+.ghost {
+  background: #edf2e9;
+  color: var(--dark);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 42px 0 18px;
+}
+
+.section-head h2 {
+  font-size: 30px;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course h3 {
+  font: 700 19px Manrope;
+  margin: 4px 0;
+}
+
+.course p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.teacher {
+  font-size: 12px;
+  color: #78917f;
+}
+
+.lesson-list {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.lesson {
+  padding: 8px 0;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lesson button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+.progress-list {
+  display: grid;
+  gap: 12px;
+}
+
+.progress-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 17px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.bar {
+  height: 8px;
+  background: #edf1e9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #8acb4f;
+}
+
+.progress-head {
+  margin-top: 46px;
+}
+
+#adminPanel {
+  margin-top: 32px;
+}
+
+#notice {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: var(--dark);
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  max-width: 360px;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+}
+
+#notice.show {
+  opacity: 1;
+}
+
+footer {
+  text-align: center;
+  color: #87928b;
+  padding: 25px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .hero {
+    padding: 34px 25px;
+  }
+
+  .hero-art {
+    width: 110px;
+    height: 110px;
+    font-size: 32px;
+  }
+
+  .hero-art span {
+    font-size: 8px;
+  }
+
+  .auth-grid {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 22px 15px 60px;
+  }
+}

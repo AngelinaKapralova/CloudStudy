@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudStudy — онлайн-обучение</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">✦ CloudStudy</div>
+    <nav>
+      <span id="userLabel">Гостевой режим</span>
+      <button type="button" id="logoutBtn" class="ghost hidden">Выйти</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ОБЛАЧНАЯ ПЛАТФОРМА ОБУЧЕНИЯ</p>
+        <h1>Учитесь в своём<br><em>темпе и месте.</em></h1>
+        <p class="sub">Курсы, уроки и отслеживание прогресса в едином пространстве.</p>
+      </div>
+      <div class="hero-art">✧<span>LEARN<br>EVERYWHERE</span></div>
+    </section>
+
+    <section id="auth" class="auth-grid">
+      <form id="loginForm" class="panel">
+        <h2>Вход</h2>
+        <label>
+          Email
+          <input name="email" type="email" required placeholder="student@example.com">
+        </label>
+        <label>
+          Пароль
+          <input name="password" type="password" required>
+        </label>
+        <button type="submit">Войти</button>
+      </form>
+
+      <form id="registerForm" class="panel">
+        <h2>Создать аккаунт</h2>
+        <label>
+          Имя
+          <input name="name" required minlength="2">
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required>
+        </label>
+        <label>
+          Пароль
+          <input name="password" type="password" required minlength="8">
+        </label>
+        <button type="submit" class="secondary">Зарегистрироваться</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
+          <h2>Каталог курсов</h2>
+        </div>
+        <button type="button" id="refreshBtn" class="ghost">Обновить ↻</button>
+      </div>
+
+      <div id="courses" class="courses"></div>
+
+      <div class="section-head progress-head">
+        <div>
+          <p class="eyebrow">АНАЛИТИКА</p>
+          <h2>Мой прогресс</h2>
+        </div>
+      </div>
+
+      <div id="progress" class="progress-list"></div>
+
+      <section id="adminPanel" class="panel hidden">
+        <h2>Управление курсами · Администратор</h2>
+        <form id="courseForm">
+          <label>
+            Название курса
+            <input name="title" required>
+          </label>
+          <label>
+            Описание
+            <textarea name="description" required></textarea>
+          </label>
+          <label>
+            Преподаватель
+            <input name="teacher" value="Преподаватель">
+          </label>
+          <button type="submit">Создать курс</button>
+        </form>
+      </section>
+    </section>
+
+    <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+
+  <footer>CloudStudy · Демонстрационная облачная LMS</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
